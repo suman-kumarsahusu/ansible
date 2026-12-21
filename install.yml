@@ -1,0 +1,10 @@
+- name: install_packages
+  become: yes
+  hosts: servers
+
+  tasks:
+     - name: install package
+       apt:
+         name: tree
+         state: present
+         update_cache: yes
