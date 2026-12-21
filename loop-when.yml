@@ -1,0 +1,25 @@
+- name: install_packages
+  become: yes
+  hosts: servers
+
+  vars:
+    packages_install:
+      - tree
+      - zip
+      - unzip
+      - jq
+      - wget
+  tasks:
+     - name: install package
+       apt:
+         name: "{{ item }}"
+         state: present
+         update_cache: yes
+       loop: "{{ packages_install }}"
+       when: ansible_facts["distribution"] == "Ubuntu"
+
+     - name: show message
+       loop: "{{ packages_install }}"
+       debug:
+         msg: "installing {{ item }}"
+       when: ansible_facts["distribution"] == "Ubuntu"
